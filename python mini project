@@ -1,0 +1,49 @@
+mport time
+from datetime import datetime
+
+# List to store reminders
+reminders = []
+
+# Function to add reminder
+def add_reminder():
+    task = input("Enter task: ")
+    reminder_time = input("Enter time (YYYY-MM-DD HH:MM:SS): ")
+    
+    try:
+        reminder_time = datetime.strptime(reminder_time, "%Y-%m-%d %H:%M:%S")
+        reminders.append((task, reminder_time))
+        print("Reminder added successfully!\n")
+    except:
+        print("Invalid time format!\n")
+
+# Function to check reminders
+def check_reminders():
+    while True:
+        now = datetime.now()
+        
+        for reminder in reminders:
+            task, r_time = reminder
+            if now >= r_time:
+                print(f"\n Reminder: {task}")
+                reminders.remove(reminder)
+        
+        time.sleep(1)  # Check every second
+
+# Main menu
+while True:
+    print("\n1. Add Reminder")
+    print("2. Start Reminder System")
+    print("3. Exit")
+    
+    choice = input("Enter choice: ")
+    
+    if choice == '1':
+        add_reminder()
+    elif choice == '2':
+        print("Reminder system started...\n")
+        check_reminders()
+    elif choice == '3':
+        print("Exiting...")
+        break
+    else:
+        print("Invalid choice!")
